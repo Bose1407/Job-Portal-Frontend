@@ -1,0 +1,92 @@
+<!-- Navbar -->
+<nav class="bg-blue-800 text-white p-4 flex justify-between items-center shadow-md">
+  <div class="text-2xl font-bold">JobPortal</div>
+  @if (token) {
+    <ul class="flex space-x-6">
+      <li><button class="hover:text-yellow-400" (click)="logout()">logout</button></li>
+    </ul>
+  }
+  @else {
+    <ul class="flex space-x-6">
+      <li><button class="hover:text-yellow-400" (click)="navigate('/signup')">Sign Up</button></li>
+      <li><button class="hover:text-yellow-400" (click)="navigate('/signin')">Sign In</button></li>
+    </ul>
+  }
+</nav>
+
+<!-- Hero Section -->
+<section class="bg-gradient-to-r from-blue-600 to-blue-400 text-white py-32 text-center">
+  <h1 class="text-4xl md:text-6xl font-bold mb-4">Welcome to JobPortal</h1>
+  <p class="text-lg md:text-2xl mb-8">Find your dream job or hire the perfect candidate!</p>
+  <div class="flex justify-center space-x-4">
+    <button (click)="navigate('/signup')" class="bg-yellow-400 text-blue-800 px-6 py-3 rounded-lg font-bold hover:scale-105 transition">Get Started</button>
+    <button *ngIf="token==null" (click)="navigate('/signin')" class="bg-white text-blue-800 px-6 py-3 rounded-lg font-bold hover:scale-105 transition">Sign In</button>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-20 bg-gray-100 text-center">
+  <h2 class="text-3xl font-bold mb-12">Why Choose Us?</h2>
+  <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="bg-white p-8 rounded-lg shadow hover:shadow-xl transition">
+      <h3 class="text-xl font-semibold mb-2">Fast Application</h3>
+      <p>Apply to multiple jobs with a single click and track your applications easily.</p>
+    </div>
+    <div class="bg-white p-8 rounded-lg shadow hover:shadow-xl transition">
+      <h3 class="text-xl font-semibold mb-2">Verified Employers</h3>
+      <p>All companies are verified, ensuring trust and authenticity for job seekers.</p>
+    </div>
+    <div class="bg-white p-8 rounded-lg shadow hover:shadow-xl transition">
+      <h3 class="text-xl font-semibold mb-2">Easy Hiring</h3>
+      <p>Post jobs, shortlist candidates, and communicate with applicants seamlessly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Jobs Section -->
+<section class="py-20 text-center">
+  <h2 class="text-3xl font-bold mb-12">Popular Jobs</h2>
+  <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-blue-50 p-6 rounded-lg shadow hover:shadow-lg transition">
+      <h3 class="font-semibold text-xl mb-2">Frontend Developer</h3>
+      <p>React, Angular, JavaScript | Full-time | Remote</p>
+    </div>
+    <div class="bg-blue-50 p-6 rounded-lg shadow hover:shadow-lg transition">
+      <h3 class="font-semibold text-xl mb-2">Backend Developer</h3>
+      <p>Java, Spring Boot, REST APIs | Full-time | Onsite</p>
+    </div>
+    <div class="bg-blue-50 p-6 rounded-lg shadow hover:shadow-lg transition">
+      <h3 class="font-semibold text-xl mb-2">UI/UX Designer</h3>
+      <p>Figma, Adobe XD | Part-time | Remote</p>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-20 bg-blue-700 text-white text-center">
+  <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Get Started?</h2>
+  @if (token==null) {
+    <p class="mb-8">Sign up now and take your career to the next level!</p>
+    <button (click)="navigate('/signup')"
+      class="bg-yellow-400 text-blue-800 px-8 py-4 rounded-lg font-bold hover:scale-105 transition">Sign Up</button>
+  }
+  @else {
+    <p class="mb-8">Explore new job opportunities or manage your postings!</p>
+    <button (click)="navigate('/jobs')"
+      class="bg-yellow-400 text-blue-800 px-8 py-4 rounded-lg font-bold hover:scale-105 transition">View Jobs</button>
+  }
+ </section>
+
+<!-- Footer -->
+<footer class="bg-gray-800 text-gray-300 py-8">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+    <div class="text-lg font-bold mb-4 md:mb-0">JobPortal</div>
+    <ul class="flex space-x-6">
+      <li><a href="#" class="hover:text-white">Home</a></li>
+      <li><a href="#" class="hover:text-white">About</a></li>
+      <li><a href="#" class="hover:text-white">Jobs</a></li>
+      <li><a href="#" class="hover:text-white">Contact</a></li>
+    </ul>
+    <p class="mt-4 md:mt-0">&copy; 2025 JobPortal. All rights reserved.</p>
+  </div>
+</footer>
