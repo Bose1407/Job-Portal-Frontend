@@ -1,9 +1,23 @@
 <!-- Navbar -->
+<!-- Navbar -->
 <nav class="bg-blue-800 text-white p-4 flex justify-between items-center shadow-md">
   <div class="text-2xl font-bold">JobPortal</div>
+
   @if (token) {
-    <ul class="flex space-x-6">
-      <li><button class="hover:text-yellow-400" (click)="logout()">logout</button></li>
+    <ul class="flex space-x-6 items-center">
+      <li>
+        <button 
+          class="hover:text-yellow-400 font-medium flex items-center gap-1"
+          (click)="navigate('/profile')">
+          <span class="material-icons text-base">person</span>
+          Profile
+        </button>
+      </li>
+
+      <!-- Logout Button -->
+      <li>
+        <button class="hover:text-yellow-400 font-medium" (click)="logout()">Logout</button>
+      </li>
     </ul>
   }
   @else {
@@ -13,6 +27,7 @@
     </ul>
   }
 </nav>
+
 
 <!-- Hero Section -->
 <section class="bg-gradient-to-r from-blue-600 to-blue-400 text-white py-32 text-center">

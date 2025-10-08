@@ -1,18 +1,105 @@
-<h3 class="text-2xl font-bold mb-6 text-gray-800">Job Pages</h3>
+<!-- Create Job button -->
+<div *ngIf="canCreateJob()" class="mb-6 flex justify-end">
+  <button (click)="openCreateJobModal()"
+          class="bg-blue-600 text-white px-5 py-2 rounded-2xl shadow-md hover:bg-blue-700 hover:scale-105 transition-all">
+    + Create Job
+  </button>
+</div>
 
-<div *ngFor="let job of jobs"
-    class="p-6 border border-gray-200 rounded-lg shadow-md mb-6 hover:shadow-xl transition-shadow duration-300 bg-white">
-    <h2 class="text-xl font-semibold text-indigo-600 mb-2">{{ job.jobName }}</h2>
-    <p class="text-gray-700 mb-2"><span class="font-medium">Description:</span> {{ job.description }}</p>
-    <p class="text-gray-700 mb-2"><span class="font-medium">Package:</span> {{ job.jobPackage }}</p>
-    <p class="text-gray-700 mb-2"><span class="font-medium">Location:</span> {{ job.location }}</p>
-    <p class="text-gray-700 mb-4"><span class="font-medium">Skills:</span>
-        <span class="inline-block bg-indigo-100 text-indigo-800 text-sm px-2 py-1 rounded mr-1 mb-1"
-            *ngFor="let skill of job.skills">
-            {{ skill }}
+<!-- Create Job Modal -->
+<div *ngIf="isCreateJobModalOpen" class="fixed inset-0 bg-black bg-opacity-40 flex justify-center items-center z-50">
+  <div class="bg-white p-6 rounded-2xl shadow-2xl w-96 animate-fadeIn">
+    <h2 class="text-2xl font-bold mb-4 text-center text-gray-800">Create Job</h2>
+
+    <label class="block mb-1 text-gray-700">Job Name</label>
+    <input type="text" [(ngModel)]="jobFormData.jobName" class="w-full border p-2 mb-3 rounded-lg focus:ring-2 focus:ring-green-400 outline-none">
+
+    <label class="block mb-1 text-gray-700">Description</label>
+    <textarea [(ngModel)]="jobFormData.description" class="w-full border p-2 mb-3 rounded-lg focus:ring-2 focus:ring-green-400 outline-none"></textarea>
+
+    <label class="block mb-1 text-gray-700">Package</label>
+    <input type="text" [(ngModel)]="jobFormData.jobPackage" class="w-full border p-2 mb-3 rounded-lg focus:ring-2 focus:ring-green-400 outline-none">
+
+    <label class="block mb-1 text-gray-700">Location</label>
+    <input type="text" [(ngModel)]="jobFormData.location" class="w-full border p-2 mb-3 rounded-lg focus:ring-2 focus:ring-green-400 outline-none">
+
+    <label class="block mb-1 text-gray-700">Skills (comma separated)</label>
+    <input type="text" [(ngModel)]="jobFormData.skills" class="w-full border p-2 mb-3 rounded-lg focus:ring-2 focus:ring-green-400 outline-none">
+
+    <div class="flex justify-end gap-3 mt-5">
+      <button (click)="submitCreateJob()"
+              class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 shadow-md transition">
+        Create
+      </button>
+      <button (click)="closeCreateJobModal()"
+              class="bg-gray-300 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-400 transition">
+        Cancel
+      </button>
+    </div>
+  </div>
+ 
+
+</div>
+
+<!-- Jobs Listing -->
+<div>
+  <h3 class="text-2xl font-bold mb-4 text-center text-gray-800">🌟 Available Jobs 🌟</h3>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div *ngFor="let job of jobs"
+         class="border rounded-2xl shadow-lg p-5 bg-white hover:shadow-xl hover:scale-[1.02] transition-all">
+      <h4 class="text-xl font-semibold text-blue-700 mb-2">{{job.jobName}}</h4>
+      <p class="text-gray-600 mb-2"><strong>Description:</strong> {{job.description}}</p>
+      <p class="text-gray-600 mb-2"><strong>Package:</strong> 💰 {{job.jobPackage}}</p>
+      <p class="text-gray-600 mb-2"><strong>Location:</strong> 📍 {{job.location}}</p>
+      <p class="text-gray-600 mb-4"><strong>Skills:</strong>
+        <span *ngFor="let skill of job.skills; let i = index">
+          <span class="bg-green-100 text-green-800 text-xs font-medium mr-1 px-2 py-1 rounded-full">
+            {{skill}}
+          </span>
         </span>
-    </p>
-    <button class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition-colors duration-200" (click)="applyForJob(job.id)">
-        Apply
-    </button>
+      </p>
+      <!-- Apply button for seekers -->
+<button *ngIf="!canCreateJob()"
+        class="w-full bg-blue-600 text-white py-2 rounded-xl hover:bg-green-700 hover:scale-[1.02] transition"
+        (click)="applyForJob(job.id)">
+  Apply Now ✨
+</button>
+
+<!-- View Applicants button for recruiters -->
+<button *ngIf="canCreateJob()"
+        class="w-full bg-purple-600 text-white py-2 rounded-xl hover:bg-purple-700 hover:scale-[1.02] transition mt-2"
+        (click)="viewApplicants(job.id)">
+  View Applicants 👀
+</button>
+
+<!-- Applicants Modal -->
+<div *ngIf="isApplicantsModalOpen" class="fixed inset-0 bg-black bg-opacity-40 flex justify-center items-center z-50">
+  <div class="bg-white p-6 rounded-2xl shadow-2xl w-96 max-h-[80vh] overflow-y-auto">
+    <h2 class="text-xl font-bold mb-4 text-center">Job Applicants</h2>
+    <div *ngFor="let applicant of selectedJobApplicants" class="border-b mb-2 pb-2">
+      <p><strong>Name:</strong> {{ applicant.name }}</p>
+      <p><strong>Email:</strong> {{ applicant.email }}</p>
+      <p><strong>Phone:</strong> {{ applicant.phoneNumber }}</p>
+      <p><strong>Resume:</strong>
+        <a *ngIf="applicant.resumeLink" [href]="applicant.resumeLink" target="_blank" class="text-blue-600 underline">
+          View
+        </a>
+        <span *ngIf="!applicant.resumeLink">Not uploaded</span>
+      </p>
+    </div>
+    <div class="flex justify-end mt-4">
+      <button (click)="isApplicantsModalOpen = false"
+              class="bg-gray-300 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-400">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+
+
+      
+
+    </div>
+  </div>
 </div>

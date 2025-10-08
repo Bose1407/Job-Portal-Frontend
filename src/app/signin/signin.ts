@@ -25,7 +25,7 @@ submit() {
   this.http.post('http://localhost:8080/api/auth/login', this.loginForm.value)
         .subscribe({
           next: res => {
-            alert('Seeker registered successfully!');
+            alert('logged in sucessfully!');
             this.token = JSON.stringify(res);
             localStorage.setItem('token',this.token);
             console.log(this.token);
